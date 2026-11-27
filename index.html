@@ -31,7 +31,7 @@ footer{max-width:860px;margin:0 auto;padding:8px 16px 40px;color:var(--mut);font
 <header><h1>Free Calorie and Macro Calculator</h1><p>424 foods in English and Arabic. Every row names its official source.</p></header>
 <main>
 <section><h2>Watch: how it works</h2><p class="sub">A 3 minute walkthrough of the calculator sheets.</p>
-<video controls playsinline preload="metadata" src="tutorial.mp4#t=1"></video></section>
+<video controls playsinline preload="metadata"></video></section>
 
 <section><h2>1. Find a food</h2><p class="sub">Type one word in English or Arabic, for example cheese, rice, chicken, paneer, دجاج.</p>
 <div class="row"><div><label for="q">Search for a food</label><input id="q" placeholder="cheese" autocomplete="off"></div>
@@ -94,4 +94,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 document.addEventListener('change',e=>{const j=e.target.dataset.j;if(j!==undefined){log[+j].g=parseFloat(e.target.value)||0;save();renderLog()}});
 ['q','g'].forEach(i=>$(i).addEventListener('input',search));['sex','age','wt','ht','act','goal','pk','fp'].forEach(i=>$(i).addEventListener('input',target));
 search();target();
-</script></body></html>
+</script><script>
+(async()=>{try{const v=document.querySelector('video');let s='';for(let i=0;i<4;i++){const r=await fetch('v'+i+'.txt');s+=await r.text();}
+const b=atob(s.trim());const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);
+v.src=URL.createObjectURL(new Blob([a],{type:'video/mp4'}));}catch(e){}})();
+</script>
+</body></html>

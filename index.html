@@ -95,7 +95,7 @@ document.addEventListener('change',e=>{const j=e.target.dataset.j;if(j!==undefin
 ['q','g'].forEach(i=>$(i).addEventListener('input',search));['sex','age','wt','ht','act','goal','pk','fp'].forEach(i=>$(i).addEventListener('input',target));
 search();target();
 </script><script>
-(async()=>{try{const v=document.querySelector('video');let s='';for(let i=0;i<4;i++){const r=await fetch('v'+i+'.txt');s+=await r.text();}
+(async()=>{try{const v=document.querySelector('video');let s='';for(let i=0;i<15;i++){const r=await fetch('p'+String(i).padStart(2,'0')+'.txt');s+=await r.text();}
 const b=atob(s.trim());const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);
 v.src=URL.createObjectURL(new Blob([a],{type:'video/mp4'}));}catch(e){}})();
 </script>
